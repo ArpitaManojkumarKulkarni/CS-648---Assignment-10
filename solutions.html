@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Welcome to Vecta Corp.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/skeleton.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+  <!-- Smooth scroll fallback (works even without JS) -->
+  <style>
+    html { scroll-behavior: smooth; }
+    /* optional: nicer look for quick nav links */
+    #quicknav ul { margin: 0; padding-left: 1rem; }
+    #quicknav li { margin-bottom: .4rem; }
+  </style>
+
+  <!--[if lt IE 9]>
+    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+</head>
+<body>
+  <a id="top"></a>
+
+  <main class="container">
+    <figure class="three columns">
+      <img src="images/logo.gif" class="scale-with-grid" alt="">
+    </figure>
+
+    <nav class="thirteen columns">
+      <ul id="responsive-menu">
+        <li><a href="index.html" title="See our welcome message and featured solutions.">Home</a></li>
+        <li><a href="aboutus.html" title="Meet Vecta Corp’s leadership team and our new HQ.">About Us</a></li>
+        <li><a href="solutions.html" title="Explore vProspect, vConvert, and vRetain in detail.">Solutions</a></li>
+        <li><a href="support.html" title="Find resources, tips, and vSupport help.">Support</a></li>
+        <li><a href="contactus.html" title="Contact sales and request more information.">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <header class="sixteen columns">
+      <img src="images/header.gif" class="scale-with-grid" alt="">
+    </header>
+
+    <section id="welcome" class="eleven columns">
+      <h4>Our Solutions</h4>
+
+      <article id="vprospect">
+        <h5>vProspect 2.0</h5>
+        <p>Define and research your target audience, define your strategy to reach that audience and present a strong and memorable brand to that audience. vProspect can help your business:</p>
+        <ul>
+          <li>Define your target audience and competition.</li>
+          <li>Research your competition and your target audience's behavior, needs, technical know-how level, etc.</li>
+          <li>Establish a conceptual and visual identity that corresponds to the defined direction of the company.</li>
+          <li>Ensure consistency across all media.</li>
+          <li>Establish corporate guidelines for cohesiveness of any future developments.</li>
+          <li>Define and/or re-defining your service and/or product offerings.</li>
+          <li>Define expansion plans and strategies.</li>
+          <li>Implement Search Engine Optimization of all Online materials.</li>
+        </ul>
+        <p><a href="#top" class="back-to-top">Back to top</a></p>
+      </article>
+      <hr>
+
+      <article id="vconvert">
+        <h5>vConvert 2.0</h5>
+        <p>Create a highly user-friendly and easy-to-navigate information architecture that will help your prospects interact with the company on a highly interactive level. vConvert can help your business:</p>
+        <ul>
+          <li>Build a visual and functional user front end that focuses exclusively on providing an exceptional user experience while conveying company, service and product information.</li>
+          <li>Cause the desired emotional response in a user to facilitate conversion to a client.</li>
+          <li>Build sites that move beyond merely conveying information. They advertise, motivate, excite and inspire.</li>
+          <li>Research your target audience's behavior, needs, technical know-how and level, etc.</li>
+          <li>Develop any applicable back-end programs to facilitate interaction and transactions with a centralized information access point.</li>
+          <li>Create a logical site content architecture so users find what they need quickly and easily.</li>
+        </ul>
+        <p><a href="#top" class="back-to-top">Back to top</a></p>
+      </article>
+      <hr>
+
+      <article id="vretain">
+        <h5>vRetain 1.0</h5>
+        <p>Build on existing customer relationships to improve productivity and maximize customer loyalty, while growing revenues. vRetain can help your business:</p>
+        <ul>
+          <li>Streamline existing infrastructures with automation, information centralization, and information sharing across the company.</li>
+          <li>Collect crucial information for customized, highly targeted communication with users.</li>
+          <li>Analyze visitor behavior and recommend site/application adjustments to improve usability and experience.</li>
+        </ul>
+        <p><a href="#top" class="back-to-top">Back to top</a></p>
+      </article>
+    </section>
+
+    <section id="testimonials" class="five columns">
+      <h4>Quick Nav</h4>
+      <div id="quicknav" style="position:sticky; top:15px;">
+        <ul>
+          <li><a href="#vprospect">vProspect 2.0</a></li>
+          <li><a href="#vconvert">vConvert 2.0</a></li>
+          <li><a href="#vretain">vRetain 1.0</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Floating Back-to-Top button -->
+    <a href="#top" id="toTop" class="button" style="display:none; position:fixed; right:20px; bottom:20px; z-index:999;">Top</a>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>window.jQuery||document.write('<script src="js/jquery-3.6.0.min.js"><\/script>')</script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.cycle2/2.1.6/jquery.cycle2.min.js"></script>
+  <script src="js/jquery.mobilemenu.js"></script>
+
+  <script>
+    (function (){
+      // responsive menu + tooltips
+      $('#responsive-menu').mobileMenu();
+      $(document).tooltip({ items: "nav a", track: true });
+
+      // Smooth scroll 
+      $(document).on('click', 'a[href^="#"]', function (e) {
+        var href = this.getAttribute('href');
+        if (!href || href === '#') return; 
+        var $target = $(href);
+        if ($target.length) {
+          e.preventDefault();
+          $('html, body').stop(true).animate(
+            { scrollTop: $target.offset().top - 10 },
+            400
+          );
+        }
+      });
+
+      // Back-to-Top show/hide
+      var $toTop = $("#toTop");
+      $(window).on('scroll', function () {
+        ($(this).scrollTop() > 300) ? $toTop.fadeIn() : $toTop.fadeOut();
+      });
+    })();
+  </script>
+</body>
+</html>
